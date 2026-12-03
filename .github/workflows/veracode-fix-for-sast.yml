@@ -85,7 +85,7 @@ jobs:
           path: 'source-code'
 
       - id: run-fix-sast
-        uses: veracode/veracode-fix-for-sca@feature/sast-workflow
+        uses: veracode/veracode-fix-for-sca@main
         env:
           VERACODE_API_KEY_ID: '${{ secrets.VERACODE_API_ID_PREPROD }}'
           VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_API_KEY_PREPROD }}'
