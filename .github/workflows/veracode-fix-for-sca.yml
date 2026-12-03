@@ -85,11 +85,12 @@ jobs:
         path: 'source-code'
 
     - id: run-fix-sca
-      uses: veracode/veracode-fix-for-sca@v0.1.9
+      uses: veracode/veracode-fix-for-sca@main
       env:
-        VERACODE_API_KEY_ID: '${{ secrets.VERACODE_API_ID }}'
-        VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_API_KEY }}'
+        VERACODE_API_KEY_ID: '${{ secrets.VERACODE_API_ID_PREPROD }}'
+        VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_API_KEY_PREPROD }}'
         CLI_PATH: ${{ runner.os == 'Windows' && steps.cli-setup-windows.outputs.cli-path || steps.cli-setup-unix.outputs.cli-path }}
+        FIX_SCA_BACKEND_URL: 'api-agora-stage-103.stage.veracode.io'
       with:
         github-token: ${{ github.event.client_payload.token }}
         pr-number: ${{ github.event.client_payload.issue_number }} 
